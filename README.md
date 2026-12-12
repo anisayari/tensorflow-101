@@ -6,6 +6,24 @@ Course: https://www.udemy.com/tensorflow-101-introduction-to-deep-learning/?coup
 
 Post: https://sefiks.com/2017/07/11/hello-tensorflow/
 
+## Run the Iris example with Keras 3
+
+[The Iris classifier](python/iris.py) loads the included files relative to the
+script, reserves ten samples of each species for evaluation and learns the
+feature scaling only on the training set. In a fresh Python 3.10+ environment
+with a supported Keras backend, run the following from the repository root.
+
+```sh
+python -m pip install numpy "keras>=3,<4" tensorflow
+python python/test_iris.py
+python python/iris.py --epochs 80 --seed 42
+```
+
+With PyTorch already installed, you can install just NumPy and Keras and set
+`KERAS_BACKEND=torch` before training. The seed fixes the data split. Model
+scores can vary by backend. Other course examples still use legacy TensorFlow
+1.x features such as `tf.contrib` and need a separate environment.
+
 # Course content
 
 The course consists of 18 lectures and includes 3 hours material.
