@@ -19,6 +19,17 @@ python python/test_iris.py
 python python/iris.py --epochs 80 --seed 42
 ```
 
+To run the example on a separate copy or a synthetic dataset, pass
+`--data-dir PATH`. The folder must contain `iris-attr.data` with four finite
+numeric columns separated by commas and `iris-labels.data` with one class
+per row. Each class 0, 1 and 2 needs at least two rows. Both inputs are
+validated before training.
+
+The printed confusion matrix uses true classes for rows and predicted classes
+for columns. Its diagonal counts correct predictions. Each row sums to the
+number of held-out samples in that class. A large off-diagonal count reveals
+which classes the model confused.
+
 With PyTorch already installed, you can install just NumPy and Keras and set
 `KERAS_BACKEND=torch` before training. The seed fixes the data split. Model
 scores can vary by backend. Other course examples still use legacy TensorFlow
